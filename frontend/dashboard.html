@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10244a">
+  <title>Dashboard | VikasamAssess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark">V</div>
+      <div><div class="brand-name">VikasamAssess</div><div class="brand-sub">Vikasam Seva Foundation</div></div>
+    </div>
+    <div class="top-actions">
+      <span id="userEmail" class="user-email">Loading session...</span>
+      <button class="btn btn-light" id="addStudentBtn" type="button">+ Add student</button>
+      <button class="btn btn-outline" id="refreshBtn" type="button">Refresh</button>
+      <button class="btn btn-logout" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Student dashboard</h1>
+        <p class="welcome-text">Review student records and assessment information saved to your account.</p>
+      </div>
+      <div class="date-chip" id="todayLabel"></div>
+    </section>
+
+    <div id="dashboardError" class="alert" role="alert" hidden></div>
+
+    <section class="stats-grid" aria-label="Student summary">
+      <article class="stat-card"><div class="stat-label">Total students</div><div class="stat-value" id="totalStudents">—</div><div class="stat-note">Saved in your account</div><div class="stat-icon icon-blue">▤</div></article>
+      <article class="stat-card"><div class="stat-label">Male students</div><div class="stat-value" id="maleStudents">—</div><div class="stat-note">Based on saved profiles</div><div class="stat-icon icon-teal">♂</div></article>
+      <article class="stat-card"><div class="stat-label">Female students</div><div class="stat-value" id="femaleStudents">—</div><div class="stat-note">Based on saved profiles</div><div class="stat-icon icon-gold">♀</div></article>
+      <article class="stat-card"><div class="stat-label">Average age</div><div class="stat-value" id="averageAge">—</div><div class="stat-note">Years, from entered ages</div><div class="stat-icon icon-purple">◷</div></article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Age distribution</h2><p>Number of students in each age range</p></div><span class="panel-badge">Students</span></div>
+        <canvas id="ageChart" height="220" aria-label="Bar chart of student ages"></canvas>
+        <div id="ageChartEmpty" class="chart-empty" hidden>No student age information to chart yet.</div>
+      </article>
+      <article class="panel chart-panel gender-panel">
+        <div class="panel-heading"><div><h2>Gender breakdown</h2><p>Distribution of saved student profiles</p></div></div>
+        <div class="donut-wrap"><div id="genderDonut" class="donut"><div class="donut-hole"><strong id="genderTotal">0</strong><span>students</span></div></div><div class="legend"><div><i class="legend-dot male-dot"></i><span>Male</span><b id="maleLegend">0</b></div><div><i class="legend-dot female-dot"></i><span>Female</span><b id="femaleLegend">0</b></div><div><i class="legend-dot other-dot"></i><span>Other / not set</span><b id="otherLegend">0</b></div></div></div>
+      </article>
+      <article class="panel chart-panel trend-panel">
+        <div class="panel-heading"><div><h2>Assessment activity</h2><p>Records by assessment month (last 6 months)</p></div></div>
+        <canvas id="activityChart" height="210" aria-label="Line chart of monthly assessments"></canvas>
+        <div id="activityChartEmpty" class="chart-empty" hidden>No assessment dates available yet.</div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-heading">
+        <div><h2>Student details</h2><p>Only records belonging to your signed-in account are shown.</p></div>
+        <div class="table-tools"><input id="studentSearch" type="search" placeholder="Search by name, gender or informant" aria-label="Search students"><button class="btn btn-export" id="exportBtn" type="button">Export CSV</button></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Student</th><th>Age</th><th>Gender</th><th>Date of birth</th><th>Assessment date</th><th>Informant</th><th>Handedness</th><th>Details</th></tr></thead>
+          <tbody id="studentRows"><tr><td colspan="8" class="loading-cell">Loading student records...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="recordCount">Loading records...</span><span>Student details are private to your account.</span></div>
+    </section>
+
+    <footer class="footer">Vikasam Seva Foundation · VikasamAssess</footer>
+  </main>
+
+  <script src="/assets/dashboard.js"></script>
+</body>
+</html>

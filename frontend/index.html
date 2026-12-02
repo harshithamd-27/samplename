@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vikasam Seva Foundation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+
+<div class="bg" aria-hidden="true">
+    <i></i><i></i><i></i>
+</div>
+
+<!-- LOGIN PAGE -->
+<main class="page active" id="login">
+
+    <h1 class="brand title">Vikasam Seva Foundation</h1>
+
+    <section class="card" id="loginCard">
+
+        <div id="viewSignin">
+
+            <div class="msg bad" id="loginErr" role="alert"></div>
+            <div class="msg good" id="loginOk" role="status"></div>
+
+            <div class="field">
+                <label for="email">Email address</label>
+                <div class="inp" id="emailBox">
+                    <input id="email" type="email"
+                        autocomplete="username"
+                        placeholder="you@example.org">
+                </div>
+                <div class="ferr" id="eErr" role="alert" style="margin-top:6px"></div>
+            </div>
+
+            <div class="field" style="margin-bottom:8px">
+                <label for="pass">Password</label>
+                <div class="inp" id="passBox">
+                    <input id="pass" type="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password">
+                    <button type="button" class="eye"
+                        data-eye="pass" aria-label="Show password">&#128065;</button>
+                </div>
+            </div>
+
+            <div class="ferr" id="pErr" role="alert"></div>
+
+            <div class="row">
+                <button type="button" class="link" id="forgotBtn">
+                    Forgot password?
+                </button>
+            </div>
+
+            <button type="button" class="btn primary block" id="nextBtn">
+                Next
+            </button>
+
+            <p class="hint">
+                New here?
+                <button type="button" class="link" id="signupBtn">
+                    Create an account
+                </button>
+            </p>
+
+        </div>
+
+        <!-- SIGNUP PAGE -->
+        <div id="viewSignup" hidden>
+
+            <h2>Create account</h2>
+            <p class="sub">Register with your email address and a password.</p>
+
+            <div class="msg bad" id="suErr" role="alert"></div>
+
+            <div class="field">
+                <label for="suEmail">Email address</label>
+                <div class="inp">
+                    <input id="suEmail" type="email"
+                        autocomplete="username"
+                        placeholder="you@example.org">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="suPass">Password</label>
+                <div class="inp">
+                    <input id="suPass" type="password"
+                        autocomplete="new-password"
+                        placeholder="At least 8 characters, with a number">
+                    <button type="button" class="eye"
+                        data-eye="suPass" aria-label="Show password">&#128065;</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="suConf">Confirm password</label>
+                <div class="inp">
+                    <input id="suConf" type="password"
+                        autocomplete="new-password"
+                        placeholder="Re-enter password">
+                </div>
+            </div>
+
+            <button type="button" class="btn gold block" id="suCreate">
+                Create account
+            </button>
+
+            <div class="row" style="justify-content:center;margin:16px 0 0">
+                <button type="button" class="link" id="suBack">
+                    Back to sign in
+                </button>
+            </div>
+
+        </div>
+
+        <!-- FORGOT PASSWORD PAGE -->
+        <div id="viewReset" hidden>
+
+            <h2>Reset password</h2>
+
+            <p class="sub" id="resetSub">
+                Enter your registered email and we will send a verification code.
+            </p>
+
+            <div class="steps">
+                <span class="on" id="s1"></span>
+                <span id="s2"></span>
+                <span id="s3"></span>
+            </div>
+
+            <div class="msg bad" id="resetErr" role="alert"></div>
+            <div class="msg good" id="resetOk" role="status"></div>
+
+            <div id="step1">
+                <div class="field">
+                    <label for="rEmail">Registered email</label>
+                    <div class="inp">
+                        <input id="rEmail" type="email"
+                            placeholder="you@example.org">
+                    </div>
+                </div>
+
+                <button type="button" class="btn primary block" id="sendCode">
+                    Send code
+                </button>
+            </div>
+
+            <div id="step2" hidden>
+                <div class="field">
+                    <label for="rCode">6-digit verification code</label>
+                    <div class="inp">
+                        <input id="rCode" inputmode="numeric"
+                            maxlength="6" placeholder="000000">
+                    </div>
+                </div>
+
+                <button type="button" class="btn primary block" id="verifyCode">
+                    Verify code
+                </button>
+            </div>
+
+            <div id="step3" hidden>
+                <div class="field">
+                    <label for="nPass">New password</label>
+                    <div class="inp">
+                        <input id="nPass" type="password"
+                            autocomplete="new-password"
+                            placeholder="At least 8 characters, with a number">
+                        <button type="button" class="eye"
+                            data-eye="nPass" aria-label="Show password">&#128065;</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="cPass">Confirm new password</label>
+                    <div class="inp">
+                        <input id="cPass" type="password"
+                            autocomplete="new-password"
+                            placeholder="Re-enter new password">
+                    </div>
+                </div>
+
+                <button type="button" class="btn gold block" id="savePass">
+                    Save new password
+                </button>
+            </div>
+
+            <div class="row" style="justify-content:center;margin:16px 0 0">
+                <button type="button" class="link" id="backBtn">
+                    Back to sign in
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+
+<!-- CHILD INFORMATION PAGE -->
+<main class="page" id="student">
+
+    <div class="top">
+
+        <div class="brand">Vikasam Seva Foundation</div>
+
+        <div>
+            <span class="who" id="who"></span>
+            &nbsp;
+
+            <button type="button" class="btn ghost" id="logoutBtn"
+                style="padding:9px 16px">
+                Log out
+            </button>
+        </div>
+
+    </div>
+
+    <div class="sheet">
+
+        <header class="hbar">
+            <h1>Child information</h1>
+
+            <select id="langSel" class="langsel" aria-label="Language">
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="en" selected>English</option>
+            </select>
+        </header>
+
+        <!-- IMPORTANT: FORM ID AND PAGE ID -->
+        <form id="form" novalidate>
+
+            <div class="grid">
+
+                <div class="cell">
+                    <label for="name">Name</label>
+                    <input id="name" type="text"
+                        placeholder="Child name"
+                        autocomplete="off" required>
+                </div>
+
+                <div class="cell">
+                    <span class="lbl">Age / Gender</span>
+
+                    <div class="combo">
+
+                        <input id="age" type="number"
+                            min="0" max="25"
+                            placeholder="Age"
+                            aria-label="Age" required>
+
+                        <select id="gender" aria-label="Gender" required>
+                            <option value="">Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+
+                    </div>
+                </div>
+
+                <div class="cell">
+                    <label for="dob">Date of Birth</label>
+                    <input id="dob" type="date" required>
+                </div>
+
+                <div class="cell">
+                    <label for="doa">Date of Assessment</label>
+                    <input id="doa" type="date" required>
+                </div>
+
+                <div class="cell">
+                    <label for="informant">Informant</label>
+
+                    <div class="stack">
+
+                        <select id="informant" required>
+                            <option value="">Select relationship</option>
+                            <option>Mother</option>
+                            <option>Father</option>
+                            <option>Grandparent</option>
+                            <option>Guardian</option>
+                            <option>Teacher</option>
+                            <option>Caregiver</option>
+                            <option>Other</option>
+                        </select>
+
+                        <input id="informantOther" type="text"
+                            placeholder="Type the relationship"
+                            aria-label="Informant relationship"
+                            autocomplete="off" hidden>
+
+                        <button type="button" class="xbtn"
+                            id="informantBack"
+                            aria-label="Choose from the list instead"
+                            title="Choose from the list" hidden>
+                            &times;
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="cell">
+                    <label for="hand">Handedness</label>
+
+                    <select id="hand" required>
+                        <option value="">Select handedness</option>
+                        <option>Right-Handed</option>
+                        <option>Left-Handed</option>
+                    </select>
+                </div>
+
+                <div class="cell">
+                    <label for="bb">Bowel &amp; Bladder Control</label>
+
+                    <select id="bb" required>
+                        <option value="">Select status</option>
+                        <option>Achieved</option>
+                        <option>Not Achieved</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="msg bad" id="formErr"
+                role="alert" style="margin:16px 0 0"></div>
+
+            <div class="actions">
+
+                <button type="button" class="btn ghost"
+                    id="backLogin" style="margin-right:auto">
+                    Back
+                </button>
+
+                <button type="button" class="btn ghost" id="resetForm">
+                    Clear form
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Save &amp; Next
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<!-- Assessment pages are created from the field definitions in script.js. -->
+<div id="assessmentPages"></div>
+
+<!-- SAVED DETAILS PAGE (legacy summary screen; workflow finishes at dashboard) -->
+<main class="page" id="next">
+
+    <div class="top">
+
+        <div class="brand">Vikasam Seva Foundation</div>
+
+        <div>
+            <span class="who" id="who2"></span>
+            &nbsp;
+
+            <button type="button" class="btn ghost" id="logoutBtn2"
+                style="padding:9px 16px">
+                Log out
+            </button>
+        </div>
+
+    </div>
+
+    <div class="sheet">
+
+        <header>
+            <h1>All details saved</h1>
+        </header>
+
+        <p class="sub">The details below have been saved.</p>
+
+        <dl class="summary" id="summary"></dl>
+
+        <div class="actions">
+
+            <button type="button" class="btn ghost"
+                id="backEdit" style="margin-right:auto">
+                Back to edit
+            </button>
+
+            <button type="button" class="btn primary" id="addAnother">
+                Add another child
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+
+<!-- LOAD EXISTING JAVASCRIPT -->
+<script src="/assets/script.js"></script>
+
+</body>
+</html>
